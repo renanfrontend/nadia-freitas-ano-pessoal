@@ -4,6 +4,8 @@
 
 Funil de captação para a numeróloga **Nádia Freitas** ([@nadiafreitasnumerologia](https://www.instagram.com/nadiafreitasnumerologia)). A visitante informa o nome completo e a data de nascimento, deixa e-mail e WhatsApp e vê na hora o seu **Ano Pessoal**: o número do ciclo, o tema do ano e o que ele pede em dinheiro, trabalho e amor. O resultado pode ser enviado pelo WhatsApp, por e-mail, copiado ou impresso em PDF.
 
+**Demo:** https://renanfrontend.github.io/nadia-freitas-ano-pessoal/
+
 ## Stack
 
 | Camada | Tecnologia |
@@ -11,7 +13,7 @@ Funil de captação para a numeróloga **Nádia Freitas** ([@nadiafreitasnumerol
 | UI | React 18, Tailwind CSS 3, lucide-react |
 | Linguagem | TypeScript 5 em modo `strict` |
 | Build | Vite 5 |
-| Deploy | Vercel (estático) |
+| Deploy | GitHub Pages via GitHub Actions |
 
 ## Funcionalidades
 
@@ -35,11 +37,13 @@ npm run preview
 
 ## Deploy
 
-Importe o repositório na [Vercel](https://vercel.com). O Vite é detectado sozinho: comando `npm run build`, saída `dist`.
+Cada push na `main` publica no GitHub Pages (branch `gh-pages`) pelo workflow `.github/workflows/deploy.yml`, que gera o build com `BASE_PATH=/nadia-freitas-ano-pessoal/`.
+
+Para outro host, como a Vercel, basta importar o repositório: sem `BASE_PATH`, o build usa a raiz `/`.
 
 ### Foto de perfil
 
-Salve a foto em `public/nadia-perfil.jpg` e inicie o estado `profilePhotoUrl` com `'/nadia-perfil.jpg'` em `src/App.tsx`. Sem a foto, a página mostra o monograma **NF**.
+Salve a foto em `public/nadia-perfil.jpg` e inicie o estado `profilePhotoUrl` com `` `${import.meta.env.BASE_URL}nadia-perfil.jpg` `` em `src/App.tsx`. Sem a foto, a página mostra o monograma **NF**.
 
 ## Limitações conhecidas
 
