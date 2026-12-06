@@ -23,6 +23,7 @@ import {
   Search,
   Gift,
 } from 'lucide-react';
+import { BRAND, BRAND_PHOTO_URL, SIGNATURE } from './config/brand';
 
 // ============================================================================
 // STRICT TYPES
@@ -402,8 +403,8 @@ const FAQ_ITEMS = [
     a: 'Sim! Basta informar o nome completo de nascimento e a data da pessoa. Depois do resultado, você pode clicar em “Calcular para outra pessoa” quantas vezes quiser.',
   },
   {
-    q: 'Como funciona o atendimento completo com a Nádia Freitas?',
-    a: 'Além deste cálculo gratuito, a Nádia realiza consultas 100% online de Mapa Numerológico completo, Tarot Terapêutico e Mesa Radiônica / Quântica para desbloqueio de padrões.',
+    q: `Como funciona o atendimento completo com ${BRAND.practitionerName}?`,
+    a: `Além deste cálculo gratuito, ${BRAND.practitionerFirstName} realiza consultas 100% online de Mapa Numerológico completo, Tarot Terapêutico e Mesa Radiônica / Quântica para desbloqueio de padrões.`,
   },
 ];
 
@@ -525,8 +526,8 @@ export default function App() {
   const [leads, setLeads] = useState<LeadRecord[]>(INITIAL_LEADS);
   const [toasts, setToasts] = useState<ToastState[]>([]);
 
-  // Optional real profile picture upload (so Renan can drop Nádia's real IG photo)
-  const [profilePhotoUrl, setProfilePhotoUrl] = useState<string | null>(null);
+  // Foto de perfil: vem do brand.ts e pode ser trocada na demo por upload local
+  const [profilePhotoUrl, setProfilePhotoUrl] = useState<string | null>(BRAND_PHOTO_URL);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const calculatorRef = useRef<HTMLElement | null>(null);
 
@@ -549,7 +550,7 @@ export default function App() {
     reader.onload = () => {
       if (typeof reader.result === 'string') {
         setProfilePhotoUrl(reader.result);
-        notify('Foto de perfil da Nádia aplicada no protótipo.');
+        notify('Foto de perfil aplicada no protótipo.');
       }
     };
     reader.readAsDataURL(file);
@@ -650,7 +651,7 @@ export default function App() {
     };
 
     setLeads((prev) => [newLead, ...prev]);
-    notify('Resultado calculado e cadastro salvo na base da Nádia.');
+    notify('Resultado calculado e cadastro salvo na base de cadastros.');
   };
 
   const buildShareText = (): string => {
@@ -658,7 +659,7 @@ export default function App() {
     const profile = YEAR_PROFILES[result.personalYear];
     return [
       `✨ *Meu Ano Pessoal ${result.personalYear} — ${profile.keyword}*`,
-      `Calculado por Nádia Freitas (@nadiafreitasnumerologia)`,
+      `Calculado por ${SIGNATURE}`,
       '',
       `👤 Nome: ${fullName.trim()}`,
       `🎂 Nascimento: ${birthDateBr}`,
@@ -674,7 +675,7 @@ export default function App() {
         result.karmicLessons.length > 0 ? result.karmicLessons.join(', ') : 'Nenhum bloqueio ausente'
       }`,
       '',
-      `Conheça o atendimento completo: https://www.instagram.com/nadiafreitasnumerologia/`,
+      `Conheça o atendimento completo: ${BRAND.socialUrl}`,
     ].join('\n');
   };
 
@@ -699,7 +700,7 @@ export default function App() {
   const handleSendEmail = () => {
     if (!result) return;
     const profile = YEAR_PROFILES[result.personalYear];
-    const subject = `Seu Ano Pessoal ${result.personalYear} (${profile.keyword}) — Nádia Freitas`;
+    const subject = `Seu Ano Pessoal ${result.personalYear} (${profile.keyword}) — ${BRAND.practitionerName}`;
     const body = buildShareText().replace(/\*/g, '');
     const to = email.trim();
     const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(
@@ -757,7 +758,7 @@ export default function App() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'cadastros_ano_pessoal_nadia_freitas.csv';
+      a.download = `${BRAND.exportFilePrefix}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -819,18 +820,18 @@ export default function App() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              title="Clique para carregar a foto real do Instagram da Nádia"
+              title="Clique para carregar a foto de perfil"
               className="relative group w-10 h-10 rounded-full border-2 border-[#C8A15A] bg-[#F3ECE2] overflow-hidden flex items-center justify-center shrink-0"
             >
               {profilePhotoUrl ? (
                 <img
                   src={profilePhotoUrl}
-                  alt="Nádia Freitas"
+                  alt={BRAND.practitionerName}
                   className="w-full h-full object-cover"
                 />
               ) : (
                 <span className="text-sm font-semibold tracking-wider text-[#6D5229]">
-                  NF
+                  {BRAND.monogram}
                 </span>
               )}
               <span className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white">
@@ -839,10 +840,10 @@ export default function App() {
             </button>
             <div className="min-w-0">
               <p className="text-sm font-semibold text-[#2F241D] truncate">
-                Nádia Freitas <span className="text-[#A8844A] font-normal">· Numerologia</span>
+                {BRAND.practitionerName} <span className="text-[#A8844A] font-normal">· {BRAND.headerArea}</span>
               </p>
               <p className="text-[11px] text-[#7A6C5F] truncate">
-                @nadiafreitasnumerologia
+                {BRAND.socialHandle}
               </p>
             </div>
           </div>
@@ -907,24 +908,24 @@ export default function App() {
             type="button"
             onClick={() => fileInputRef.current?.click()}
             className="w-12 h-12 rounded-full border-2 border-[#C8A15A] bg-[#F3ECE2] overflow-hidden flex items-center justify-center shrink-0"
-            title="Clique para inserir a foto da Nádia"
+            title="Clique para inserir a foto de perfil"
           >
             {profilePhotoUrl ? (
               <img
                 src={profilePhotoUrl}
-                alt="Nádia Freitas"
+                alt={BRAND.practitionerName}
                 className="w-full h-full object-cover"
               />
             ) : (
-              <span className="text-sm font-bold text-[#7A5B2A]">NF</span>
+              <span className="text-sm font-bold text-[#7A5B2A]">{BRAND.monogram}</span>
             )}
           </button>
           <div>
             <p className="text-sm italic text-[#3A2C22]">
-              “Você repete padrões? Sabe quais? Descubra o que precisa mudar e comece sua transformação.”
+              “{BRAND.signatureQuote}”
             </p>
             <p className="text-xs text-[#8C6828] font-medium mt-1">
-              Nádia Freitas · Numeróloga, Taróloga e Terapeuta Quântica
+              {BRAND.practitionerName} · {BRAND.credentials}
             </p>
           </div>
         </div>
@@ -1260,7 +1261,7 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Pattern to Break (Nádia's Signature Bio Angle) */}
+                {/* Pattern to Break */}
                 <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF9ED] border border-[#E7D09B]">
                   <div className="flex items-center gap-2 text-sm font-bold text-[#7B561A]">
                     <Compass className="w-4 h-4" />
@@ -1330,11 +1331,11 @@ export default function App() {
                   </ul>
                 </div>
 
-                {/* Upsell / Next Step with Nádia */}
+                {/* Upsell / Next Step */}
                 <div className="rounded-2xl bg-[#3A2C22] text-[#FAF7F2] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div>
                     <p className="text-xs uppercase tracking-widest text-[#E6C57A] font-semibold">
-                      Próximo passo com Nádia Freitas
+                      Próximo passo com {BRAND.practitionerName}
                     </p>
                     <h4 className="text-base sm:text-lg font-bold mt-1">
                       Quer destravar os bloqueios do seu nome e ver seu ano mês a mês?
@@ -1344,7 +1345,7 @@ export default function App() {
                     </p>
                   </div>
                   <a
-                    href="https://pay.kiwify.com.br/9OUR08V"
+                    href={BRAND.checkoutUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-[#231910] bg-gradient-to-b from-[#F4D88B] to-[#CE9938] hover:brightness-105 inline-flex items-center justify-center gap-1.5 shrink-0 transition"
@@ -1542,19 +1543,19 @@ export default function App() {
       {/* ================================================================== */}
       <footer className="border-t border-[#E8DEC9] bg-[#F4EFE6] py-8 px-4 sm:px-6 text-center text-xs text-[#6E6054] space-y-2">
         <p className="font-semibold text-[#2F241D]">
-          Nádia Freitas · Numerologia | Tarot | Mesa Radiônica
+          {BRAND.practitionerName} · {BRAND.specialties}
         </p>
         <p>
           Numerologia é uma ferramenta de autoconhecimento e não substitui acompanhamento médico, psicológico ou jurídico.
         </p>
         <div className="flex items-center justify-center gap-4 pt-1">
           <a
-            href="https://www.instagram.com/nadiafreitasnumerologia/"
+            href={BRAND.socialUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#8C6828] hover:underline"
           >
-            @nadiafreitasnumerologia
+            {BRAND.socialHandle}
           </a>
           <span>•</span>
           <button
@@ -1587,7 +1588,7 @@ export default function App() {
               </button>
             </div>
             <p className="text-xs sm:text-sm text-[#5E5146] leading-relaxed">
-              Seu nome, data de nascimento, e-mail e WhatsApp são usados exclusivamente para calcular seu Ano Pessoal, enviar o resumo solicitado e compartilhar conteúdos ou avisos da Nádia Freitas sobre seu ciclo anual.
+              Seu nome, data de nascimento, e-mail e WhatsApp são usados exclusivamente para calcular seu Ano Pessoal, enviar o resumo solicitado e compartilhar conteúdos ou avisos de {BRAND.practitionerName} sobre seu ciclo anual.
             </p>
             <p className="text-xs sm:text-sm text-[#5E5146] leading-relaxed">
               Seus dados nunca são vendidos a terceiros. Você pode solicitar a remoção do cadastro a qualquer momento respondendo <strong>SAIR</strong> no WhatsApp.
@@ -1612,7 +1613,7 @@ export default function App() {
             <div className="flex items-center justify-between pb-4 border-b border-[#E5D9C8]">
               <div>
                 <h3 className="text-base font-bold text-[#251C16]">
-                  Base de Cadastros — Nádia Freitas
+                  Base de Cadastros — {BRAND.practitionerName}
                 </h3>
                 <p className="text-xs text-[#7A6C5F]">
                   {leads.length} lead(s) capturado(s) pela calculadora de Ano Pessoal
@@ -1687,7 +1688,7 @@ export default function App() {
                             ? lead.whatsapp.replace(/\D/g, '')
                             : `55${lead.whatsapp.replace(/\D/g, '')}`
                         }?text=${encodeURIComponent(
-                          `Oi ${lead.fullName.split(' ')[0]}! Aqui é a Nádia Freitas. Vi que você calculou seu Ano Pessoal ${lead.personalYear} na minha página. O que mais fez sentido pra você?`
+                          `Oi ${lead.fullName.split(' ')[0]}! Aqui é a ${BRAND.practitionerName}. Vi que você calculou seu Ano Pessoal ${lead.personalYear} na minha página. O que mais fez sentido pra você?`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"

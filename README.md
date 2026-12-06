@@ -1,10 +1,16 @@
-# Ano Pessoal — Nádia Freitas · Numerologia
+# Lunária · Ano Pessoal
 
 ![Telas da calculadora de Ano Pessoal: a página inicial, o resultado do Ano Pessoal 5 e o passo de captura de e-mail e WhatsApp](docs/banner.png)
 
-Funil de captação para a numeróloga **Nádia Freitas** ([@nadiafreitasnumerologia](https://www.instagram.com/nadiafreitasnumerologia)). A visitante informa o nome completo e a data de nascimento, deixa e-mail e WhatsApp e vê na hora o seu **Ano Pessoal**: o número do ciclo, o tema do ano e o que ele pede em dinheiro, trabalho e amor. O resultado pode ser enviado pelo WhatsApp, por e-mail, copiado ou impresso em PDF.
+Funil de captação **white-label** para numerólogas e terapeutas holísticas. A visitante informa o nome completo e a data de nascimento, deixa e-mail e WhatsApp e vê na hora o seu **Ano Pessoal**: o número do ciclo, o tema do ano e o que ele pede em dinheiro, trabalho e amor. O resultado pode ser enviado pelo WhatsApp, por e-mail, copiado ou impresso em PDF.
 
-**Demo:** https://renanfrontend.github.io/nadia-freitas-ano-pessoal/
+A demonstração usa a marca fictícia **Lunária**, com a numeróloga fictícia **Helena Duarte**. Nomes, contatos e cadastros são dados de exemplo.
+
+**Demo:** https://renanfrontend.github.io/lunaria-ano-pessoal/
+
+## White-label
+
+Toda a identidade da profissional fica em [`src/config/brand.ts`](src/config/brand.ts), um objeto tipado com `as const satisfies FunnelBrand`: nome, monograma, credenciais, handle e link da rede social, frase de assinatura, link de checkout, foto e prefixo do CSV exportado. Para entregar o funil a outra profissional, basta trocar esse objeto.
 
 ## Stack
 
@@ -37,13 +43,13 @@ npm run preview
 
 ## Deploy
 
-Cada push na `main` publica no GitHub Pages (branch `gh-pages`) pelo workflow `.github/workflows/deploy.yml`, que gera o build com `BASE_PATH=/nadia-freitas-ano-pessoal/`.
+Cada push na `main` publica no GitHub Pages (branch `gh-pages`) pelo workflow `.github/workflows/deploy.yml`, que gera o build com `BASE_PATH=/<nome-do-repositório>/`, lido de `github.event.repository.name`. Assim o deploy continua certo mesmo se o repositório for renomeado.
 
 Para outro host, como a Vercel, basta importar o repositório: sem `BASE_PATH`, o build usa a raiz `/`.
 
 ### Foto de perfil
 
-Salve a foto em `public/nadia-perfil.jpg` e inicie o estado `profilePhotoUrl` com `` `${import.meta.env.BASE_URL}nadia-perfil.jpg` `` em `src/App.tsx`. Sem a foto, a página mostra o monograma **NF**.
+Salve a foto em `public/` (por exemplo `public/perfil.jpg`) e preencha `photoPath: 'perfil.jpg'` em `src/config/brand.ts`. O caminho respeita o `base` do Vite. Sem a foto, a página mostra o monograma definido em `monogram`.
 
 ## Limitações conhecidas
 
